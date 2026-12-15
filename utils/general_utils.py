@@ -76,10 +76,11 @@ def _prepare_for_experiment(args):
     #---> bookkeping
     _print_and_log_experiment(args, settings)
 
-    #---> load composition df 
-    composition_df = pd.read_csv("./datasets_csv/pathway_compositions/{}_comps.csv".format(args.type_of_path), index_col=0)
-    composition_df.sort_index(inplace=True)
-    args.composition_df = composition_df
+    # The two feature-based models do not use the pathway composition table.
+    if args.modality not in ("trifusionlite", "survpgc_f"):
+        composition_df = pd.read_csv("./datasets_csv/pathway_compositions/{}_comps.csv".format(args.type_of_path), index_col=0)
+        composition_df.sort_index(inplace=True)
+        args.composition_df = composition_df
 
     return args
 

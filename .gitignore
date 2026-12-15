@@ -1,0 +1,15 @@
+.idea/
+__pycache__/
+*.py[cod]
+.venv/
+data/
+datasets_csv/
+splits/
+results/
+pt_files/
+*.pt
+*.pth
+*.pkl
+*.svs
+*.h5
+.env
